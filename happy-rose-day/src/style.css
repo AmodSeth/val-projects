@@ -1,0 +1,110 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #fff1f4 0%,
+      #fde2e8 45%,
+      #f9c5d1 100%
+    );
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Soft vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.0) 40%,
+      rgba(178, 58, 72, 0.08) 100%
+    );
+}
+
+/* Canvas base */
+canvas {
+  display: block;
+  filter:
+    saturate(1.1)
+    contrast(1.05);
+}
+
+
+@keyframes breathe {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.03); }
+  100% { filter: brightness(1); }
+}
+
+body {
+  animation: breathe 12s ease-in-out infinite;
+}
+
+#gif-overlay {
+  position: fixed;
+  top: 68%;              /* 👈 BELOW the word */
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  z-index: 10;
+}
+
+#gif-overlay.show {
+  opacity: 1;
+  animation: slow-rotate 3s linear infinite;
+}
+
+
+#final-gif {
+  max-width: 420px;   /* was ~320 */
+  max-height: 420px;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(178, 58, 72, 0.4);
+}
+
+
+@keyframes slow-rotate {
+  from {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) scale(1) rotate(360deg);
+  }
+}
+
+
+.corner-gif {
+  position: fixed;
+  width: 110px;              /* adjust size here */
+  height: auto;
+  z-index: 5;
+  pointer-events: none;     /* so clicks pass through */
+  opacity: 0.95;
+}
+
+/* top-left */
+.corner-gif.top-left {
+  top: 16px;
+  left: 16px;
+}
+
+/* bottom-right */
+.corner-gif.bottom-right {
+  bottom: 16px;
+  right: 16px;
+}
